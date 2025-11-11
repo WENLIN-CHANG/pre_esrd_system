@@ -3,7 +3,7 @@ class Enrollment < ApplicationRecord
   belongs_to :patient
 
   # Enums
-  enum :enrollment_type, { annual: 0, followup: 1 }
+  enum :enrollment_type, { annual: 0, followup: 1, initial: 2 }
 
   # Validations
   validates :enrollment_date, presence: true

@@ -21,14 +21,46 @@
       <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg">
         <p class="text-sm text-blue-800">
           <strong>建議收案類型：</strong>
-          <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full <%= @suggested_type == :annual ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800' %>">
-            <%= @suggested_type == :annual ? "年度" : "複診" %>
+          <%
+            suggested_badge_class = case @suggested_type
+            when :initial
+              "bg-yellow-100 text-yellow-800"
+            when :annual
+              "bg-red-100 text-red-800"
+            when :followup
+              "bg-green-100 text-green-800"
+            else
+              "bg-gray-100 text-gray-600"
+            end
+            suggested_text = case @suggested_type
+            when :initial
+              "新收案"
+            when :annual
+              "年度"
+            when :followup
+              "複診"
+            else
+              "太早"
+            end
+          %>
+          <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full <%= suggested_badge_class %>">
+            <%= suggested_text %>
           </span>
         </p>
         <% if @patient.latest_enrollment %>
+          <%
+            latest_type_text = case @patient.latest_enrollment.enrollment_type
+            when "initial"
+              "新收案"
+            when "annual"
+              "年度"
+            when "followup"
+              "複診"
+            end
+          %>
           <p class="text-xs text-blue-600 mt-1">
             上次收案：<%= @patient.latest_enrollment.enrollment_date.strftime("%Y-%m-%d") %>
-            （<%= @patient.latest_enrollment.annual? ? "年度" : "複診" %>）
+            （<%= latest_type_text %>）
           </p>
         <% end %>
       </div>
@@ -41,6 +73,10 @@
       <div>
         <%= f.label :enrollment_type, "收案類型", class: "block text-sm font-medium text-gray-700 mb-1" %>
         <div class="mt-2 space-y-2">
+          <label class="flex items-center">
+            <%= f.radio_button :enrollment_type, :initial, checked: (@suggested_type == :initial), class: "mr-2" %>
+            <span class="text-sm text-gray-700">新收案</span>
+          </label>
           <label class="flex items-center">
             <%= f.radio_button :enrollment_type, :annual, checked: (@suggested_type == :annual), class: "mr-2" %>
             <span class="text-sm text-gray-700">年度收案</span>

@@ -86,16 +86,56 @@
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                 <% if latest %>
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%= latest.annual? ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800' %>">
-                    <%= latest.annual? ? "年度" : "複診" %>
+                  <%
+                    badge_class = case latest.enrollment_type
+                    when "initial"
+                      "bg-yellow-100 text-yellow-800"
+                    when "annual"
+                      "bg-purple-100 text-purple-800"
+                    when "followup"
+                      "bg-blue-100 text-blue-800"
+                    end
+                    badge_text = case latest.enrollment_type
+                    when "initial"
+                      "新收案"
+                    when "annual"
+                      "年度"
+                    when "followup"
+                      "複診"
+                    end
+                  %>
+                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%= badge_class %>">
+                    <%= badge_text %>
                   </span>
                 <% else %>
                   <span class="text-gray-400">無</span>
                 <% end %>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%= suggested == :annual ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800' %>">
-                  <%= suggested == :annual ? "年度" : "複診" %>
+                <%
+                  suggested_badge_class = case suggested
+                  when :initial
+                    "bg-yellow-100 text-yellow-800"
+                  when :annual
+                    "bg-red-100 text-red-800"
+                  when :followup
+                    "bg-green-100 text-green-800"
+                  else
+                    "bg-gray-100 text-gray-600"
+                  end
+                  suggested_text = case suggested
+                  when :initial
+                    "新收案"
+                  when :annual
+                    "年度"
+                  when :followup
+                    "複診"
+                  else
+                    "太早"
+                  end
+                %>
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%= suggested_badge_class %>">
+                  <%= suggested_text %>
                 </span>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
@@ -174,8 +214,8 @@
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" x-text="enrollment.date"></td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       <span
-                        x-text="enrollment.type === 'annual' ? '年度' : '複診'"
-                        :class="enrollment.type === 'annual' ? 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800' : 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800'">
+                        x-text="enrollment.type === 'initial' ? '新收案' : (enrollment.type === 'annual' ? '年度' : '複診')"
+                        :class="enrollment.type === 'initial' ? 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800' : (enrollment.type === 'annual' ? 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800' : 'px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800')">
                       </span>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
