@@ -1,3 +1,4 @@
+# encoding: UTF-8
 require 'csv'
 
 class PatientsController < ApplicationController
@@ -33,11 +34,8 @@ class PatientsController < ApplicationController
   end
 
   def destroy
-    if @patient.destroy
-      redirect_to patients_path, notice: "病人資料已成功刪除。"
-    else
-      redirect_to patients_path, alert: "無法刪除此病人：#{@patient.errors.full_messages.join(', ')}"
-    end
+    @patient.destroy
+    redirect_to patients_path, notice: "病人資料已成功刪除。"
   end
 
   def export

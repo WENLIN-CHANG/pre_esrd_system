@@ -1,6 +1,6 @@
 class Patient < ApplicationRecord
   # Associations
-  has_many :enrollments, dependent: :restrict_with_error
+  has_many :enrollments, dependent: :destroy
 
   # Validations
   validates :medical_record_number, presence: true, uniqueness: true
