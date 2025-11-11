@@ -22,7 +22,7 @@
   </div>
 
   <div class="flex gap-2">
-    <%= f.submit class: "px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition cursor-pointer" %>
-    <%= link_to "取消", patients_path, class: "px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition" %>
+    <%= f.submit patient.new_record? ? "建立病人" : "更新病人", class: "px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition cursor-pointer" %>
+    <%= link_to "取消", patients_path, class: "px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition cursor-pointer" %>
   </div>
 <% end %>

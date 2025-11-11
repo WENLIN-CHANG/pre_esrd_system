@@ -22,8 +22,8 @@
   <div class="flex justify-between items-center mb-6">
     <h1 class="text-3xl font-bold text-gray-900">Pre-ESRD 收案管理系統</h1>
     <div class="flex gap-2">
-      <%= link_to "匯出 CSV", export_patients_path(format: :csv), class: "px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition" %>
-      <%= link_to "新增病人", new_patient_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition" %>
+      <%= link_to "匯出 CSV", export_patients_path(format: :csv), class: "px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition cursor-pointer" %>
+      <%= link_to "新增病人", new_patient_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition cursor-pointer" %>
     </div>
   </div>
 
@@ -46,9 +46,9 @@
           placeholder: "搜尋病人姓名或病歷號...",
           class: "flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent",
           autofocus: true %>
-      <%= f.submit "搜尋", class: "px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition" %>
+      <%= f.submit "搜尋", class: "px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition cursor-pointer" %>
       <% if params[:query].present? %>
-        <%= link_to "清除", patients_path, class: "px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition" %>
+        <%= link_to "清除", patients_path, class: "px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition cursor-pointer" %>
       <% end %>
     </div>
   <% end %>
@@ -138,10 +138,12 @@
                   <%= suggested_text %>
                 </span>
               </td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
-                <%= link_to "新增收案", new_patient_enrollment_path(patient), class: "text-green-600 hover:text-green-900" %>
-                <%= link_to "編輯", edit_patient_path(patient), class: "text-blue-600 hover:text-blue-900" %>
-                <%= button_to "刪除", patient_path(patient), method: :delete, data: { turbo_confirm: "確定要刪除此病人嗎？" }, class: "text-red-600 hover:text-red-900" %>
+              <td class="px-6 py-4 text-sm font-medium">
+                <div class="flex items-center gap-3">
+                  <%= link_to "新增收案", new_patient_enrollment_path(patient), class: "text-green-600 hover:text-green-900 cursor-pointer" %>
+                  <%= link_to "編輯", edit_patient_path(patient), class: "text-blue-600 hover:text-blue-900 cursor-pointer" %>
+                  <%= button_to "刪除", patient_path(patient), method: :delete, data: { turbo_confirm: "確定要刪除此病人嗎？" }, form: { class: "inline" }, class: "text-red-600 hover:text-red-900 cursor-pointer" %>
+                </div>
               </td>
             </tr>
           <% end %>
@@ -181,7 +183,7 @@
         </div>
         <button
           @click="modalOpen = false"
-          class="text-gray-400 hover:text-gray-600 focus:outline-none">
+          class="text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
@@ -221,7 +223,7 @@
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <button
                         @click="deleteEnrollment(enrollment.id, index)"
-                        class="text-red-600 hover:text-red-900">
+                        class="text-red-600 hover:text-red-900 cursor-pointer">
                         刪除
                       </button>
                     </td>
@@ -237,7 +239,7 @@
       <div class="px-6 py-4 border-t border-gray-200 flex justify-end">
         <button
           @click="modalOpen = false"
-          class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+          class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition cursor-pointer">
           關閉
         </button>
       </div>
