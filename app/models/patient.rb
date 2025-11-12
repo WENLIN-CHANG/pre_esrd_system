@@ -5,6 +5,8 @@ class Patient < ApplicationRecord
   # Validations
   validates :medical_record_number, presence: true, uniqueness: true
   validates :name, presence: true
+  validates :national_id, presence: true
+  validates :birth_date, presence: true
 
   # Scopes
   scope :search, ->(query) {
@@ -14,6 +16,55 @@ class Patient < ApplicationRecord
   }
 
   # Instance methods
+  def birth_date_roc
+    return nil if birth_date.nil?
+    roc_year = birth_date.year - 1911
+    format("%03d/%02d/%02d", roc_year, birth_date.month, birth_date.day)
+  end
+
+  def birth_date_roc=(roc_string)
+    if roc_string.blank?
+      self.birth_date = nil
+      return
+    end
+
+    # Check if input contains slashes
+    if roc_string.include?('/')
+      # Parse slash-separated format (supports 73/9/2, 073/09/02, etc.)
+      parts = roc_string.split('/')
+      if parts.length != 3
+        self.birth_date = nil
+        return
+      end
+      roc_year = parts[0].to_i
+      month = parts[1].to_i
+      day = parts[2].to_i
+    else
+      # Parse pure digit format (supports 730902, 0730902)
+      digits = roc_string.gsub(/\D/, '')
+      roc_year, month, day = case digits.length
+      when 6  # YYMMDD: 730902
+        [digits[0, 2].to_i, digits[2, 2].to_i, digits[4, 2].to_i]
+      when 7  # YYYMMDD: 0730902
+        [digits[0, 3].to_i, digits[3, 2].to_i, digits[5, 2].to_i]
+      else
+        # Invalid length
+        self.birth_date = nil
+        return
+      end
+    end
+
+    # Pad year to 3 digits: 73 → 073
+    roc_year = format("%03d", roc_year).to_i
+
+    # Convert to AD
+    ad_year = roc_year + 1911
+    self.birth_date = Date.new(ad_year, month, day)
+  rescue ArgumentError
+    # Invalid date, let validation handle it
+    self.birth_date = nil
+  end
+
   def latest_enrollment
     enrollments.order(enrollment_date: :desc).first
   end

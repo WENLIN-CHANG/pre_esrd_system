@@ -3,7 +3,11 @@
 one:
   medical_record_number: "001"
   name: "Test Patient One"
+  national_id: "A123456789"
+  birth_date: 1990-01-15
 
 two:
   medical_record_number: "002"
   name: "Test Patient Two"
+  national_id: "B987654321"
+  birth_date: 1985-06-20

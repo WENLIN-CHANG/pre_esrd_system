@@ -96,6 +96,6 @@ class PatientsController < ApplicationController
   end
 
   def patient_params
-    params.require(:patient).permit(:name, :medical_record_number)
+    params.require(:patient).permit(:name, :medical_record_number, :national_id, :birth_date_roc)
   end
 end

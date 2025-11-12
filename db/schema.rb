@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_11_081010) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_12_010632) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_11_081010) do
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "national_id", null: false
+    t.date "birth_date", null: false
     t.index ["medical_record_number"], name: "index_patients_on_medical_record_number", unique: true
     t.index ["name"], name: "index_patients_on_name"
   end

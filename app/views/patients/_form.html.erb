@@ -21,6 +21,60 @@
     <%= f.text_field :medical_record_number, class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent", placeholder: "請輸入病歷號" %>
   </div>
 
+  <div>
+    <%= f.label :national_id, "身分證字號", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_field :national_id, class: "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent", placeholder: "請輸入身分證字號", required: true %>
+  </div>
+
+  <div x-data="{ birthDate: '<%= f.object.birth_date_roc %>' }">
+    <%= f.label :birth_date_roc, "生日（民國年）", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <input
+      type="text"
+      name="patient[birth_date_roc]"
+      x-model="birthDate"
+      @blur="birthDate = formatROCDate(birthDate)"
+      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+      placeholder="730902 或 73/9/2"
+      required />
+    <p class="mt-1 text-xs text-gray-500">可輸入 730902、73/9/2 或 073/09/02</p>
+  </div>
+
+  <script>
+    function formatROCDate(input) {
+      if (!input) return '';
+
+      // If contains slash, parse and pad
+      if (input.includes('/')) {
+        const parts = input.split('/');
+        if (parts.length === 3) {
+          const year = parts[0].padStart(3, '0');
+          const month = parts[1].padStart(2, '0');
+          const day = parts[2].padStart(2, '0');
+          return `${year}/${month}/${day}`;
+        }
+        return input;
+      }
+
+      // Parse pure digits
+      const digits = input.replace(/\D/g, '');
+      if (digits.length === 6) {
+        // YYMMDD: 730902
+        const year = digits.slice(0, 2).padStart(3, '0');
+        const month = digits.slice(2, 4);
+        const day = digits.slice(4, 6);
+        return `${year}/${month}/${day}`;
+      } else if (digits.length === 7) {
+        // YYYMMDD: 0730902
+        const year = digits.slice(0, 3);
+        const month = digits.slice(3, 5);
+        const day = digits.slice(5, 7);
+        return `${year}/${month}/${day}`;
+      }
+
+      return input;
+    }
+  </script>
+
   <div class="flex gap-2">
     <%= f.submit patient.new_record? ? "建立病人" : "更新病人", class: "px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition cursor-pointer" %>
     <%= link_to "取消", patients_path, class: "px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition cursor-pointer" %>
