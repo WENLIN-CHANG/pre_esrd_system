@@ -13,6 +13,18 @@ class Enrollment < ApplicationRecord
   # Scopes
   scope :recent, -> { order(enrollment_date: :desc) }
 
+  def self.type_to_chinese(type)
+    {
+      'initial' => '新收案',
+      'annual' => '年度',
+      'followup' => '複診'
+    }[type.to_s] || '無'
+  end
+
+  def type_chinese
+    self.class.type_to_chinese(enrollment_type)
+  end
+
   private
 
   def enrollment_date_cannot_be_in_future

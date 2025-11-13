@@ -48,38 +48,13 @@ class PatientsController < ApplicationController
 
           @patients.each do |patient|
             latest = patient.latest_enrollment
-            suggested = patient.suggested_next_enrollment_type
-
-            latest_type_text = if latest
-              case latest.enrollment_type
-              when "initial"
-                "新收案"
-              when "annual"
-                "年度"
-              when "followup"
-                "複診"
-              end
-            else
-              "無"
-            end
-
-            suggested_text = case suggested
-            when :initial
-              "新收案"
-            when :annual
-              "年度"
-            when :followup
-              "複診"
-            else
-              "太早"
-            end
 
             csv << [
               patient.name,
               patient.medical_record_number,
               latest&.enrollment_date&.strftime("%Y-%m-%d") || "無",
-              latest_type_text,
-              suggested_text
+              patient.latest_enrollment_type_chinese,
+              patient.suggested_type_chinese
             ]
           end
         end
